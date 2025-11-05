@@ -1,0 +1,1554 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baddy - Your Safe Space</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #ff6b6b;
+            --light: #f8f9ff;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+            --gold: #ffd700;
+            --hot-pink: #ff69b4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        .bg-animation::before,
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            width: 300px; height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+        .bg-animation::after {
+            width: 200px; height: 200px;
+            top: 60%; left: 70%;
+            animation-delay: -7s;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-100px) rotate(10deg); }
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin: 40px 0 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            font-size: 4.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #fff, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .tagline {
+            font-size: 1.4em;
+            opacity: 0.95;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1em;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        .share-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: transform 0.3s ease;
+        }
+        .share-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .share-card h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .share-card h2 i {
+            font-size: 1.3em;
+            color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            transform: scale(1.01);
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .file-input-label:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .file-input-label i {
+            font-size: 1.2em;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-name {
+            margin-top: 8px;
+            color: var(--gray);
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .submit-btn i {
+            font-size: 1.2em;
+        }
+
+        /* Naughty MCQ Section */
+        .mcq-section {
+            background: linear-gradient(135deg, #ff69b4, #ff8fa3);
+            backdrop-filter: blur(12px);
+            border-radius: 25px;
+            padding: 35px;
+            margin: 40px 0;
+            box-shadow: 0 15px 35px rgba(255,107,107,0.3);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .mcq-section h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .mcq-section h2 i {
+            color: #fff;
+            font-size: 1.4em;
+        }
+
+        .mcq-question {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            backdrop-filter: blur(8px);
+            border: 1px dashed rgba(255,255,255,0.3);
+        }
+
+        .mcq-question h3 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .mcq-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mcq-option {
+            background: rgba(255,255,255,0.2);
+            padding: 12px 18px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        .mcq-option:hover {
+            background: rgba(255,255,255,0.35);
+            transform: translateX(8px);
+        }
+
+        .mcq-option input[type="radio"] {
+            accent-color: var(--gold);
+            transform: scale(1.3);
+        }
+
+        .mcq-option label {
+            color: white;
+            cursor: pointer;
+            margin: 0;
+            font-size: 1em;
+        }
+
+        .mcq-submit {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .mcq-submit button {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: 0.3s;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .mcq-submit button:hover {
+            background: #1a252f;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .mcq-result {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        .posts-section {
+            margin-top: 50px;
+        }
+
+        .section-title {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 2em;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .section-title i {
+            color: var(--accent);
+            font-size: 1.3em;
+            animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .post {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .post-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2em;
+            margin-right: 15px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .post-info h3 {
+            color: var(--dark);
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .post-time {
+            color: var(--gray);
+            font-size: 0.85em;
+            margin-top: 2px;
+        }
+
+        .post-content {
+            margin-bottom: 18px;
+            color: #444;
+            line-height: 1.7;
+            font-size: 1.02em;
+        }
+
+        .post-media {
+            margin: 18px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .post-media img, .post-media video {
+            width: 100%;
+            display: block;
+            border-radius: 15px;
+        }
+
+        .post-media audio {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .support-btn {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 25px;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95em;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .support-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .support-btn.active {
+            background: var(--accent);
+            color: white;
+            animation: bounce 0.5s;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .support-btn i {
+            font-size: 1.1em;
+        }
+
+        /* Founder Section - Enhanced */
+        .founder-section {
+            margin: 60px 0 40px;
+            padding: 45px 35px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            border: 2px solid rgba(255,255,255,0.3);
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .founder-section::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,107,107,0.1) 0%, transparent 70%);
+            animation: glow 8s infinite ease-in-out;
+            z-index: -1;
+        }
+        @keyframes glow {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.3); opacity: 0.6; }
+        }
+
+        .founder-avatar {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 6px solid var(--gold);
+            box-shadow: 0 15px 35px rgba(255,107,107,0.4);
+            animation: float-avatar 6s infinite ease-in-out;
+            position: relative;
+        }
+        @keyframes float-avatar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .founder-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .founder-name {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .founder-title {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 18px;
+            font-style: italic;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .founder-bio {
+            font-size: 1.1em;
+            line-height: 1.8;
+            opacity: 0.95;
+            max-width: 750px;
+            margin: 0 auto 25px;
+            font-weight: 500;
+        }
+
+        .attractiveness-list {
+            background: rgba(255,255,255,0.15);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px auto;
+            max-width: 700px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .attractiveness-list h3 {
+            color: var(--hot-pink);
+            font-size: 1.6em;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .attractiveness-list h3 i {
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .attractiveness-list ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .attractiveness-list li {
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(255,255,255,0.3);
+            font-size: 1.05em;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .attractiveness-list li:last-child {
+            border-bottom: none;
+        }
+
+        .attractiveness-list li i {
+            color: var(--gold);
+            font-size: 1.3em;
+        }
+
+        .attractiveness-list li strong {
+            color: var(--hot-pink);
+        }
+
+        .social-links {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4em;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .social-links a:hover {
+            background: var(--hot-pink);
+            transform: translateY(-8px) scale(1.15);
+            box-shadow: 0 12px 25px rgba(255,107,107,0.5);
+        }
+
+        /* Anonymous Girls Chat Group */
+        .chat-group-section {
+            margin: 50px 0;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, #ff69b4, #ff8fa3);
+            border-radius: 25px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 15px 35px rgba(255,107,107,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chat-group-section::before {
+            content: 'Girls Only';
+            position: absolute;
+            top: 10px; right: -40px;
+            background: var(--gold);
+            color: #000;
+            padding: 8px 50px;
+            font-weight: 700;
+            transform: rotate(45deg);
+            font-size: 0.9em;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .chat-group-title {
+            font-size: 2.1em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .chat-group-desc {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            opacity: 0.95;
+        }
+
+        .chat-input-group {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        #chatMessage {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        #sendChat {
+            padding: 15px 25px;
+            background: var(--dark);
+            color: white;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        #sendChat:hover {
+            background: #1a252f;
+        }
+
+        .chat-messages {
+            max-height: 400px;
+            overflow-y: auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .chat-message {
+            background: rgba(255,255,255,0.2);
+            padding: 12px 18px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            text-align: left;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: 10px;
+            word-wrap: break-word;
+        }
+
+        .chat-message.anonymous {
+            margin-left: 10px;
+            margin-right: auto;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .chat-message span {
+            display: block;
+            font-size: 0.8em;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9em;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 0 15px; }
+            .logo { font-size: 3.5em; }
+            .tagline { font-size: 1.2em; }
+            .share-card, .post, .founder-section, .chat-group-section, .mcq-section { padding: 25px; }
+            .founder-avatar { width: 120px; height: 120px; }
+            .chat-input-group { flex-direction: column; }
+            #chatMessage, #sendChat { border-radius: 50px; }
+            #sendChat { margin-top: 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .logo { font-size: 3em; }
+            .section-title { font-size: 1.6em; }
+            .submit-btn, .support-btn { font-size: 16px; }
+            .founder-name { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="logo">Baddy</h1>
+            <p class="tagline">Your safe space to share, support, and connect</p>
+            <p class="subtitle">You're never alone. Speak freely. Be heard. Find strength in community.</p>
+        </header>
+
+        <div class="share-card">
+            <h2>Share Your Story</h2>
+            <form id="shareForm">
+                <div class="form-group">
+                    <label for="name">Your Name (or stay anonymous)</label>
+                    <input type="text" id="name" placeholder="Enter your name or leave blank for anonymity">
+                </div>
+
+                <div class="form-group">
+                    <label for="problem">What's on your mind?</label>
+                    <textarea id="problem" placeholder="Share your thoughts, feelings, or struggles... You're not alone. We're here for you." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Add a Photo (optional)</label>
+                    <div class="file-input-wrapper">
+                        <label for="photo" class="file-input-label">Choose Photo</label>
+                        <input type="file" id="photo" accept="image/*">
+                        <div class="file-name" id="photoName"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Add a Voice Note (optional)</label>
+                    <div class="file-input-wrapper">
+                        <label for="voice" class="file-input-label">Record or Choose Voice Note</label>
+                        <input type="file" id="voice" accept="audio/*">
+                        <div class="file-name" id="voiceName"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Add a Video (optional)</label>
+                    <div class="file-input-wrapper">
+                        <label for="video" class="file-input-label">Choose Video</label>
+                        <input type="file" id="video" accept="video/*">
+                        <div class="file-name" id="videoName"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Share & Connect</button>
+            </form>
+        </div>
+
+        <!-- FULL 30-Question Naughty MCQ Section for Girls -->
+        <div class="mcq-section">
+            <h2>Girls Only: Naughty Confessions Quiz</h2>
+            <form id="mcqForm">
+
+                <!-- Question 1 -->
+                <div class="mcq-question" data-q="1">
+                    <h3>1. Have you ever sent a naughty selfie to someone?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q1" value="yes" id="q1a" required>
+                            <label for="q1a">Yes, and I loved every second</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q1" value="crush" id="q1b">
+                            <label for="q1b">Only to my secret crush</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q1" value="never" id="q1c">
+                            <label for="q1c">Never... but I'm tempted</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="mcq-question" data-q="2" style="display:none;">
+                    <h3>2. What's your favorite lingerie color?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q2" value="red" id="q2a" required>
+                            <label for="q2a">Fiery Red – pure seduction</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q2" value="black" id="q2b">
+                            <label for="q2b">Midnight Black – mysterious & sexy</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q2" value="none" id="q2c">
+                            <label for="q2c">None – I go commando</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="mcq-question" data-q="3" style="display:none;">
+                    <h3>3. Have you ever fantasized about Founder Abhishek Kumar?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q3" value="nightly" id="q3a" required>
+                            <label for="q3a">Every night before I sleep</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q3" value="photo" id="q3b">
+                            <label for="q3b">Only when I see his hot photo</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q3" value="always" id="q3c">
+                            <label for="q3c">Who hasn't? YES!</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="mcq-question" data-q="4" style="display:none;">
+                    <h3>4. Naughtiest place you've ever done it?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q4" value="car" id="q4a" required>
+                            <label for="q4a">Backseat of a moving car</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q4" value="public" id="q4b">
+                            <label for="q4b">Public restroom – risky thrill</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q4" value="bed" id="q4c">
+                            <label for="q4c">Only in bed… boring!</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="mcq-question" data-q="5" style="display:none;">
+                    <h3>5. Would you join Abhishek Kumar for a secret girls-only afterparty?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q5" value="yes" id="q5a" required>
+                            <label for="q5a">I'm already RSVP'd</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q5" value="private" id="q5b">
+                            <label for="q5b">Only if it's super private</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q5" value="toys" id="q5c">
+                            <label for="q5c">Yes, if I can bring my toys</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="mcq-question" data-q="6" style="display:none;">
+                    <h3>6. Ever role-played as Abhishek's personal assistant… in bed?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q6" value="yes" id="q6a" required>
+                            <label for="q6a">Yes, and I took "dictation"</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q6" value="want" id="q6b">
+                            <label for="q6b">Not yet, but I want to</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q6" value="no" id="q6c">
+                            <label for="q6c">I'd rather be the boss</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="mcq-question" data-q="7" style="display:none;">
+                    <h3>7. What turns you on most about Abhishek Kumar?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q7" value="voice" id="q7a" required>
+                            <label for="q7a">His deep, commanding voice</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q7" value="eyes" id="q7b">
+                            <label for="q7b">Those intense, piercing eyes</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q7" value="mind" id="q7c">
+                            <label for="q7c">His brilliant, dirty mind</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="mcq-question" data-q="8" style="display:none;">
+                    <h3>8. Ever had a wet dream about Abhishek?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q8" value="weekly" id="q8a" required>
+                            <label for="q8a">Weekly – I wake up soaked</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q8" value="once" id="q8b">
+                            <label for="q8b">Once… but it was intense</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q8" value="never" id="q8c">
+                            <label for="q8c">Not yet… working on it</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="mcq-question" data-q="9" style="display:none;">
+                    <h3>9. Would you let Abhishek tie you up?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q9" value="yes" id="q9a" required>
+                            <label for="q9a">Yes, with silk ropes</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q9" value="maybe" id="q9b">
+                            <label for="q9b">Only if I can tie him after</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q9" value="no" id="q9c">
+                            <label for="q9c">I'd rather pin him down</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="mcq-question" data-q="10" style="display:none;">
+                    <h3>10. Ever touched yourself thinking of Abhishek?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q10" value="daily" id="q10a" required>
+                            <label for="q10a">Daily ritual</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q10" value="sometimes" id="q10b">
+                            <label for="q10b">Only when I'm extra horny</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q10" value="never" id="q10c">
+                            <label for="q10c">Liar if you say no</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 11 -->
+                <div class="mcq-question" data-q="11" style="display:none;">
+                    <h3>11. Would you flash Abhishek in public?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q11" value="yes" id="q11a" required>
+                            <label for="q11a">Quick flash – just for him</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q11" value="tease" id="q11b">
+                            <label for="q11b">Tease with a peek</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q11" value="no" id="q11c">
+                            <label for="q11c">Only in private</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="mcq-question" data-q="12" style="display:none;">
+                    <h3>12. Ever written erotic fanfiction about Abhishek?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q12" value="yes" id="q12a" required>
+                            <label for="q12a">Yes, 5 chapters and counting</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q12" value="draft" id="q12b">
+                            <label for="q12b">I have a secret draft</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q12" value="no" id="q12c">
+                            <label for="q12c">But I've thought about it</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="mcq-question" data-q="13" style="display:none;">
+                    <h3>13. Would you let Abhishek spank you?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q13" value="hard" id="q13a" required>
+                            <label for="q13a">Yes, the harder the better</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q13" value="playful" id="q13b">
+                            <label for="q13b">Playful taps only</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q13" value="reverse" id="q13c">
+                            <label for="q13c">I'd spank him instead</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="mcq-question" data-q="14" style="display:none;">
+                    <h3>14. Ever moaned Abhishek's name during sex?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q14" value="yes" id="q14a" required>
+                            <label for="q14a">Loud and proud</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q14" value="whisper" id="q14b">
+                            <label for="q14b">Whispered it in my mind</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q14" value="never" id="q14c">
+                            <label for="q14c">Not yet… soon</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="mcq-question" data-q="15" style="display:none;">
+                    <h3>15. Would you strip for Abhishek on webcam?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q15" value="yes" id="q15a" required>
+                            <label for="q15a">Full private show</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q15" value="tease" id="q15b">
+                            <label for="q15b">Slow tease only</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q15" value="no" id="q15c">
+                            <label for="q15c">Only in person</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 16 -->
+                <div class="mcq-question" data-q="16" style="display:none;">
+                    <h3>16. Ever used Abhishek's photo as "inspiration"?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q16" value="yes" id="q16a" required>
+                            <label for="q16a">It's my phone wallpaper… for a reason</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q16" value="sometimes" id="q16b">
+                            <label for="q16b">Only on lonely nights</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q16" value="no" id="q16c">
+                            <label for="q16c">I prefer imagination</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 17 -->
+                <div class="mcq-question" data-q="17" style="display:none;">
+                    <h3>17. Would you let Abhishek watch you shower?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q17" value="yes" id="q17a" required>
+                            <label for="q17a">Yes, and join me</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q17" value="tease" id="q17b">
+                            <label for="q17b">I'd tease from behind glass</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q17779" value="no" id="q17c">
+                            <label for="q17c">Only if I watch him first</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 18 -->
+                <div class="mcq-question" data-q="18" style="display:none;">
+                    <h3>18. Ever had phone sex thinking of Abhishek?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q18" value="yes" id="q18a" required>
+                            <label for="q18a">His voice in my ear = instant orgasm</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q18" value="want" id="q18b">
+                            <label for="q18b">I want to so bad</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q18" value="no" id="q18c">
+                            <label for="q18c">Text sexting is hotter</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 19 -->
+                <div class="mcq-question" data-q="19" style="display:none;">
+                    <h3>19. Would you wear Abhishek's shirt… and nothing else?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q19" value="yes" id="q19a" required>
+                            <label for="q19a">Yes, and send him pics</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q19" value="steal" id="q19b">
+                            <label for="q19b">I'd steal it first</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q19" value="no" id="q19c">
+                            <label for="q19c">I'd rather he wore mine</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 20 -->
+                <div class="mcq-question" data-q="20" style="display:none;">
+                    <h3>20. Final Confession: Do you want Abhishek Kumar… right now?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q20" value="yes" id="q20a" required>
+                            <label for="q20a">YES. Take me now.</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q20" value="tonight" id="q20b">
+                            <label for="q20b">Tonight. In every way.</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q20" value="forever" id="q20c">
+                            <label for="q20c">Forever. He's mine.</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 21 -->
+                <div class="mcq-question" data-q="21" style="display:none;">
+                    <h3>21. Would you let Abhishek blindfold you?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q21" value="yes" id="q21a" required>
+                            <label for="q21a">Yes -- trust him completely</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q21" value="tease" id="q21b">
+                            <label for="q21b">Only if I get to blindfold him next</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q21" value="no" id="q21c">
+                            <label for="q21c">I want to see every second</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 22 -->
+                <div class="mcq-question" data-q="22" style="display:none;">
+                    <h3>22. Ever imagined Abhishek going down on you?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q22" value="yes" id="q22a" required>
+                            <label for="q22a">Every. Single. Night.</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q22" value="want" id="q22b">
+                            <label for="q22b">I need it NOW</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q22" value="reciprocal" id="q22c">
+                            <label for="q22c">Only if I return the favor</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 23 -->
+                <div class="mcq-question" data-q="23" style="display:none;">
+                    <h3>23. Would you send Abhishek a voice note of you moaning his name?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q23" value="yes" id="q23a" required>
+                            <label for="q23a">Already recorded it</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q23" value="live" id="q23b">
+                            <label for="q23b">I'd do it live on call</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q23" value="no" id="q23c">
+                            <label for="q23c">Only in person</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 24 -->
+                <div class="mcq-question" data-q="24" style="display:none;">
+                    <h3>24. Ever stalked Abhishek's socials at 3 AM?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q24" value="daily" id="q24a" required>
+                            <label for="q24a">Guilty -- every night</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q24" value="sometimes" id="q24b">
+                            <label for="q24b">Only when I'm horny</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q24" value="never" id="q24c">
+                            <label for="q24c">I have him on speed dial</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 25 -->
+                <div class="mcq-question" data-q="25" style="display:none;">
+                    <h3>25. Would you let Abhishek mark you (hickeys, bites)?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q25" value="everywhere" id="q25a" required>
+                            <label for="q25a">Neck, chest, thighs -- everywhere</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q25" value="hidden" id="q25b">
+                            <label for="q25b">Only in secret spots</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q25" value="markhim" id="q25c">
+                            <label for="q25c">I'd mark HIM instead</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 26 -->
+                <div class="mcq-question" data-q="26" style="display:none;">
+                    <h3>26. Ever had an orgasm just from Abhishek's voice?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q26" value="yes" id="q26a" required>
+                            <label for="q26a">Yes -- no touch needed</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q26" value="almost" id="q26b">
+                            <label for="q26b">Almost… so close</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q26" value="soon" id="q26c">
+                            <label for="q26c">Next time he talks dirty</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 27 -->
+                <div class="mcq-question" data-q="27" style="display:none;">
+                    <h3>27. Would you role-play as Abhishek's "naughty student"?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q27" value="yes" id="q27a" required>
+                            <label for="q27a">Detention? Yes, please!</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q27" value="teacher" id="q27b">
+                            <label for="q27b">I'd be the strict teacher</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q27" value="both" id="q27c">
+                            <label for="q27c">Switch roles all night</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 28 -->
+                <div class="mcq-question" data-q="28" style="display:none;">
+                    <h3>28. Ever saved Abhishek's pics in a secret folder?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q28" value="yes" id="q28a" required>
+                            <label for="q28a">Encrypted & password-protected</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q28" value="cloud" id="q28b">
+                            <label for="q28b">Hidden in the cloud</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q28" value="no" id="q28c">
+                            <label for="q28c">They're my lock screen</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 29 -->
+                <div class="mcq-question" data-q="29" style="display:none;">
+                    <h3>29. Would you let Abhishek film you… in the act?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q29" value="yes" id="q29a" required>
+                            <label for="q29a">Yes -- for his eyes only</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q29" value="maybe" id="q29b">
+                            <label for="q29b">Only if I direct</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q29" value="no" id="q29c">
+                            <label for="q29c">Live is hotter</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 30 -->
+                <div class="mcq-question" data-q="30" style="display:none;">
+                    <h3>30. FINAL: If Abhishek said "Come over. Now." -- what would you do?</h3>
+                    <div class="mcq-options">
+                        <div class="mcq-option">
+                            <input type="radio" name="q30" value="run" id="q30a" required>
+                            <label for="q30a">Run. No panties.</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q30" value="drive" id="q30b">
+                            <label for="q30b">Drive over in lingerie</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="radio" name="q30" value="already" id="q30c">
+                            <label for="q30c">I'm already outside</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="mcq-submit" id="submitSection" style="display:none; margin-top:30px;">
+                    <button type="submit">Submit My Naughty Secrets</button>
+                </div>
+
+                <div class="mcq-result" id="mcqResult"></div>
+            </form>
+        </div>
+
+        <!-- Founder Section -->
+        <div class="founder-section">
+            <div class="founder-avatar">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/..." alt="Abhishek Kumar">
+            </div>
+            <div class="founder-name">Abhishek Kumar</div>
+            <div class="founder-title">Founder & Your Ultimate Fantasy</div>
+            <div class="founder-bio">
+                The man every girl secretly dreams about. Charismatic, brilliant, and dangerously seductive. 
+                <strong>Warning:</strong> May cause instant arousal, wet dreams, and uncontrollable urges. 
+                Approach with caution… or don't. We dare you.
+            </div>
+
+            <div class="attractiveness-list">
+                <h3>Why Girls Can't Resist Abhishek</h3>
+                <ul>
+                    <li><i class="fas fa-fire"></i> <strong>Voice:</strong> Deep, commanding, melts panties</li>
+                    <li><i class="fas fa-eye"></i> <strong>Eyes:</strong> Piercing stare = instant submission</li>
+                    <li><i class="fas fa-brain"></i> <strong>Mind:</strong> Genius-level dirty thoughts</li>
+                    <li><i class="fas fa-handcuffs"></i> <strong>Hands:</strong> Perfect for pinning you down</li>
+                    <li><i class="fas fa-smile-wink"></i> <strong>Smile:</strong> Makes you want to drop to your knees</li>
+                    <li><i class="fas fa-bed"></i> <strong>Bed Skills:</strong> Rumored to be legendary</li>
+                </ul>
+            </div>
+
+            <div class="social-links">
+                <a href="#" title="DM Abhishek (18+)"><i class="fas fa-envelope"></i></a>
+                <a href="#" title="Secret Snap"><i class="fab fa-snapchat"></i></a>
+                <a href="#" title="Private IG"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <!-- Anonymous Girls Chat Group -->
+        <div class="chat-group-section">
+            <div class="chat-group-title">Girls Only Anonymous Chat</div>
+            <div class="chat-group-desc">Talk freely. No judgment. Just us girls.</div>
+            <div class="chat-input-group">
+                <input type="text" id="chatMessage" placeholder="Type your message...">
+                <button id="sendChat">Send</button>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+        </div>
+
+        <footer>
+            <p>© 2025 Baddy. All rights reserved. | <a href="#">Privacy</a> | <a href="#">Terms</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // MCQ – One Question at a Time (30 Questions)
+        document.addEventListener('DOMContentLoaded', function() {
+            const questions = document.querySelectorAll('.mcq-question');
+            const submitSection = document.getElementById('submitSection');
+            let current = 0;
+
+            function showQuestion(index) {
+                questions.forEach((q, i) => {
+                    q.style.display = i === index ? 'block' : 'none';
+                });
+                submitSection.style.display = index === questions.length - 1 ? 'block' : 'none';
+            }
+
+            questions.forEach(q => {
+                q.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        setTimeout(() => {
+                            if (current < questions.length - 1) {
+                                current++;
+                                showQuestion(current);
+                            }
+                        }, 400);
+                    });
+                });
+            });
+
+            showQuestion(0);
+
+            // Final Result
+            document.getElementById('mcqForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const result = document.getElementById('mcqResult');
+                result.style.display = 'block';
+                result.innerHTML = `
+                    <h3 style="color:#fff; margin-bottom:15px;">
+                        <i class="fas fa-crown" style="color:#ffd700;"></i> 
+                        Your Final Score: <span style="color:#ff69b4;">ABHISHEK-OBSESSED</span>
+                    </h3>
+                    <p style="font-size:1.2em; line-height:1.8;">
+                        <strong>Abhishek just saw ALL 30 answers.</strong><br>
+                        He's texting you: <span style="color:#ffd700;">"Door's open. Come in. Don't wear anything."</span>
+                    </p>
+                    <p style="font-style:italic; opacity:0.9;">Warning: You may not walk tomorrow.</p>
+                `;
+            });
+        });
+
+        // File Input Names
+        document.getElementById('photo').addEventListener('change', function() {
+            document.getElementById('photoName').textContent = this.files[0]?.name || '';
+        });
+        document.getElementById('voice').addEventListener('change', function() {
+            document.getElementById('voiceName').textContent = this.files[0]?.name || '';
+        });
+        document.getElementById('video').addEventListener('change', function() {
+            document.getElementById('videoName').textContent = this.files[0]?.name || '';
+        });
+
+        // Chat Functionality
+        const chatMessages = document.getElementById('chatMessages');
+        const chatMessage = document.getElementById('chatMessage');
+        const sendChat = document.getElementById('sendChat');
+
+        function addMessage(text, isUser = true) {
+            const msg = document.createElement('div');
+            msg.className = `chat-message ${isUser ? '' : 'anonymous'}`;
+            msg.innerHTML = `<strong>${isUser ? 'You' : 'Anonymous'}</strong>: ${text}<span>${new Date().toLocaleTimeString()}</span>`;
+            chatMessages.appendChild(msg);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        sendChat.addEventListener('click', () => {
+            if (chatMessage.value.trim()) {
+                addMessage(chatMessage.value);
+                chatMessage.value = '';
+                setTimeout(() => addMessage("I'm here for you, girl. You're not alone.", false), 1000);
+            }
+        });
+
+        chatMessage.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendChat.click();
+        });
+    </script>
+</body>
+</html>
